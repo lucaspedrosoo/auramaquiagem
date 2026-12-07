@@ -1,0 +1,227 @@
+json-server is now active!
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Beauty | Loja Virtual de Maquiagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a class="logo" id="logo-home">Aura<span>Beauty</span></a>
+
+      <div class="search-bar">
+        <input type="text" id="input-busca" placeholder="Buscar batom, base, paleta...">
+        <button id="btn-busca">Buscar</button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btn-tema" class="action-btn">Tema Escuro</button>
+        <button id="btn-abrir-carrinho" class="action-btn">
+          Sacola (<span id="contador-carrinho">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU DE CATEGORIAS -->
+    <nav class="category-menu">
+      <div class="container">
+        <ul class="category-list">
+          <li><button class="cat-btn active" data-cat="todos">Todos os Produtos</button></li>
+          <li><button class="cat-btn" data-cat="rosto">Rosto & Pele</button></li>
+          <li><button class="cat-btn" data-cat="labios">Lábios</button></li>
+          <li><button class="cat-btn" data-cat="olhos">Olhos</button></li>
+          <li><button class="cat-btn" data-cat="acessorios">Pincéis & Acessórios</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- BANNER HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Nova Coleção Glow</span>
+      <h1>Realce sua beleza natural com alta pigmentação.</h1>
+      <p>Fórmulas veganas, longa duração e acabamento profissional para todas as peles.</p>
+      <a href="#catalogo" class="btn-primary">Ver Produtos</a>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUTOS -->
+  <main id="catalogo" class="container">
+    <div class="catalog-header">
+      <h2 id="titulo-categoria">Todos os Produtos</h2>
+      <div>
+        <label for="filtro-preco">Ordenar por: </label>
+        <select id="filtro-preco">
+          <option value="padrao">Mais Relevantes</option>
+          <option value="menor">Menor Preço</option>
+          <option value="maior">Maior Preço</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="grid-produtos" class="products-grid"></div>
+  </main>
+
+  <!-- MODAL DE DETALHES DO PRODUTO -->
+  <div id="modal-detalhes" class="modal">
+    <div class="modal-content detail-modal">
+      <button class="close-btn modal-close" data-close="modal-detalhes">&times;</button>
+      <div id="conteudo-detalhes" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- CARRINHO LATERAL -->
+  <aside id="drawer-carrinho" class="cart-drawer">
+    <div class="drawer-header">
+      <h3>Sua Sacola</h3>
+      <button class="close-btn" id="btn-fechar-carrinho">&times;</button>
+    </div>
+
+    <div id="itens-carrinho" class="cart-items"></div>
+
+    <div class="coupon-box">
+      <input type="text" id="input-cupom" placeholder="Cupom (use: AURA10)">
+      <button id="btn-aplicar-cupom">Aplicar</button>
+    </div>
+    <p id="msg-cupom" class="coupon-msg"></p>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="valor-subtotal">R\$ 0,00</span>
+      </div>
+      <div class="summary-row">
+        <span>Desconto:</span>
+        <span id="valor-desconto">- R\$ 0,00</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total:</span>
+        <span id="valor-total">R\$ 0,00</span>
+      </div>
+      <button id="btn-ir-checkout" class="btn-primary btn-block" style="margin-top: 12px;">
+        Finalizar Compra
+      </button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- MODAL DE CHECKOUT -->
+  <div id="modal-checkout" class="modal">
+    <div class="modal-content checkout-modal">
+      <button class="close-btn modal-close" data-close="modal-checkout">&times;</button>
+      <h2>Finalizar Pedido</h2>
+
+      <form id="form-checkout">
+        <div class="checkout-grid">
+          <!-- DADOS DO CLIENTE -->
+          <div>
+            <h3 style="margin-bottom: 12px;">1. Dados de Entrega</h3>
+            <div class="input-group">
+              <label>Nome Completo *</label>
+              <input type="text" id="cliente-nome" required placeholder="Ex: Mariana Silva">
+            </div>
+            <div class="input-group">
+              <label>E-mail *</label>
+              <input type="email" id="cliente-email" required placeholder="mariana@email.com">
+            </div>
+            <div class="input-row">
+              <div class="input-group">
+                <label>CEP *</label>
+                <input type="text" id="cliente-cep" required placeholder="00000-000" maxlength="9">
+              </div>
+              <div class="input-group">
+                <label>Cidade/UF *</label>
+                <input type="text" id="cliente-cidade" required placeholder="Porto Alegre - RS">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Endereço Completo *</label>
+              <input type="text" id="cliente-endereco" required placeholder="Rua das Flores, 123">
+            </div>
+          </div>
+
+          <!-- PAGAMENTO -->
+          <div>
+            <h3 style="margin-bottom: 12px;">2. Forma de Pagamento</h3>
+            <div class="payment-options">
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="pix" checked>
+                <span>PIX (5% de desconto extra)</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="credito">
+                <span>Cartão de Crédito (até 6x sem juros)</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pagamento" value="debito">
+                <span>Cartão de Débito</span>
+              </label>
+            </div>
+
+            <div id="box-pix" class="payment-details">
+              <p style="font-size: 0.9rem;">O código PIX Copia e Cola será gerado ao confirmar. Aprovação imediata!</p>
+            </div>
+
+            <div id="box-cartao" class="payment-details hidden">
+              <div class="input-group">
+                <label>Número do Cartão (Simulação)</label>
+                <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+              </div>
+              <div class="input-group">
+                <label>Nome no Cartão</label>
+                <input type="text" placeholder="MARIANA SILVA">
+              </div>
+              <div class="input-row">
+                <div class="input-group">
+                  <label>Validade</label>
+                  <input type="text" placeholder="12/30" maxlength="5">
+                </div>
+                <div class="input-group">
+                  <label>CVV</label>
+                  <input type="text" placeholder="123" maxlength="3">
+                </div>
+              </div>
+              <div class="input-group" id="grupo-parcelas">
+                <label>Parcelamento</label>
+                <select id="select-parcelas"></select>
+              </div>
+            </div>
+
+            <div class="checkout-total-box">
+              <span>Total a Pagar:</span>
+              <strong id="checkout-valor-final">R\$ 0,00</strong>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Confirmar Pedido</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE COMPRA CONCLUÍDA -->
+  <div id="modal-sucesso" class="modal">
+    <div class="modal-content success-modal">
+      <div class="success-check">&#10003;</div>
+      <h2 style="margin-bottom: 10px;">Compra Realizada com Sucesso!</h2>
+      <p id="resumo-pedido-sucesso" style="color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;"></p>
+      <button class="btn-primary" data-close="modal-sucesso">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Aura Beauty E-commerce - Projeto de Loja Virtual.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
